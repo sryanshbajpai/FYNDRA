@@ -382,12 +382,12 @@
   })();
 
   /* ============================================================
-     11 · CONTACT FORM (client-side validation + success state)
+     11 · CONTACT FORM (client-side validation + endpoint hook)
      ============================================================ */
   (function initForm() {
     var form = document.getElementById('contact-form');
     if (!form) return;
-    var success = document.getElementById('form-success');
+    var notice = document.getElementById('form-notice');
 
     function validateGroup(g) {
       var field = g.querySelector('input, textarea, select');
@@ -411,6 +411,12 @@
       });
     });
 
+    /**
+     * Future integration point:
+     * Set `data-endpoint="https://..."` on `#contact-form` in contact.html.
+     * When configured, this handler POSTs JSON `{ name, email, phone, service, message }`
+     * to that endpoint; otherwise it shows `#form-notice` without faking success.
+     */
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var valid = true;
@@ -419,18 +425,50 @@
       });
       if (!valid) return;
 
+      var endpoint = (form.getAttribute('data-endpoint') || '').trim();
+      if (!endpoint) {
+        if (notice) {
+          notice.hidden = false;
+          notice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        return;
+      }
+
       var btn = form.querySelector('button[type="submit"]');
       if (btn) {
         btn.disabled = true;
         btn.textContent = 'Sending…';
       }
-      setTimeout(function () {
-        form.style.display = 'none';
-        if (success) {
-          success.classList.add('show');
-          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      }, 700);
+
+      var payload = {
+        name: (document.getElementById('cf-name') || {}).value || '',
+        email: (document.getElementById('cf-email') || {}).value || '',
+        phone: (document.getElementById('cf-phone') || {}).value || '',
+        service: (document.getElementById('cf-service') || {}).value || '',
+        message: (document.getElementById('cf-message') || {}).value || ''
+      };
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Request failed');
+          form.reset();
+        })
+        .catch(function () {
+          if (notice) {
+            notice.hidden = false;
+            notice.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        })
+        .finally(function () {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Send Message →';
+          }
+        });
     });
   })();
 

@@ -27,7 +27,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand" data-cursor="Home">
-        <img class="brand-full" src="assets/logo-horizontal.png" alt="Fyndra logo">
+        <img class="brand-full" src="assets/fyndra-logo.jpeg" alt="Fyndra logo">
         <span class="brand-tag">Finance · Accounting · CA Support</span>
       </a>
       <nav class="main-nav">
@@ -93,9 +93,10 @@
           <!-- FORM -->
           <div class="contact-form-card" data-reveal>
             <h2 class="h-card" style="font-size:1.6rem;margin-bottom:8px">Send us a message</h2>
-            <p class="muted" style="margin-bottom:28px;font-size:14px">Fill in the details and our team will reach out within one business day.</p>
+            <p class="muted" style="margin-bottom:20px;font-size:14px">Online enquiry submission is temporarily unavailable. You can still validate your details below, or reach us directly via <a href="https://belvo.buzz" target="_blank" rel="noopener" style="color:var(--magenta)">belvo.buzz ↗</a> or our Mumbai office.</p>
 
-            <form id="contact-form" novalidate>
+            <!-- Integration point: set data-endpoint to a verified form handler URL when available -->
+            <form id="contact-form" data-endpoint="" novalidate>
               <div class="form-row">
                 <div class="form-group">
                   <label for="cf-name">Full Name *</label>
@@ -138,10 +139,9 @@
               <button type="submit" class="btn btn-primary magnetic" data-cursor="Send" style="width:100%">Send Message →</button>
             </form>
 
-            <div class="form-success" id="form-success">
-              <div class="ok-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m4 12 6 6L20 6"/></svg></div>
-              <h3 class="h-card" style="font-size:1.4rem">Message sent. Thank you!</h3>
-              <p class="muted" style="max-width:360px;margin:10px auto 0">Our team will review your requirement and get back to you within one business day.</p>
+            <div id="form-notice" role="status" aria-live="polite" hidden style="margin-top:20px;padding:16px 18px;border-radius:14px;border:1px solid rgba(224,64,158,0.35);background:rgba(125,22,56,0.16);font-size:14px;line-height:1.55">
+              <strong style="display:block;margin-bottom:4px;color:var(--text)">Online enquiry submission is temporarily unavailable</strong>
+              <span class="muted">No message was sent. Please connect with us via <a href="https://belvo.buzz" target="_blank" rel="noopener" style="color:var(--magenta)">belvo.buzz ↗</a> or visit Resource Workspace, HMG House, Andheri East, Mumbai.</span>
             </div>
           </div>
 
@@ -236,8 +236,8 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand" data-reveal>
-          <img class="footer-logo" src="assets/logo-horizontal.png" alt="Fyndra">
-          <p>Fyndra — the dedicated Finance, Accounting &amp; CA Support vertical of Belvo Ventures Group.
+          <img class="footer-logo" src="assets/fyndra-logo.jpeg" alt="Fyndra">
+          <p>Fyndra — owned by Belvo Ventures Group (BVG). Finance, Accounting &amp; CA Support.
              <em style="color:var(--muted-2)">Finance Simplified. Businesses Empowered.</em></p>
           <div class="footer-socials">
             <a class="icon-btn" href="https://belvo.buzz" target="_blank" rel="noopener" aria-label="Telegram">
@@ -291,7 +291,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© <span data-year>2026</span> Fyndra · Belvo Ventures Group. All rights reserved.</div>
+        <div>© <span data-year>2026</span> Fyndra · Belvo Ventures Group (BVG). All rights reserved.</div>
         <div class="legal-links">
           <a href="privacy.html">Privacy Policy</a>
           <a href="terms.html">Terms of Use</a>

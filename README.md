@@ -15,7 +15,9 @@ Marketing website for **Fyndra**, the dedicated Finance, Accounting & CA Support
 |---|---|
 | `index.html` | Hero, ticker, stats, 7-service overview, dashboard mock, audience, testimonials, CTA |
 | `services.html` | Full service catalogue (A–G, 40 deliverables) with direct vs CA-partner-facilitated badges |
-| `about.html` | Brand positioning, parent organisation, values, audience, process |
+| `about.html` | Brand positioning, parent organisation (BVG), team, values, audience, process |
+| `blog.html` | SEO articles on startup bookkeeping, GST compliance and business cash flow |
+| `careers.html` | Open opportunities and career contact |
 | `contact.html` | Contact form, **office address**, office photo gallery, map, business hours |
 | `privacy.html` / `terms.html` | Legal pages linked from the footer |
 
